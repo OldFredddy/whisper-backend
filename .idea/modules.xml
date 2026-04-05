@@ -3,6 +3,9 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/whisper-backend.iml" filepath="$PROJECT_DIR$/.idea/whisper-backend.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/API/whisper-batch-review-service.API.main.iml" filepath="$PROJECT_DIR$/.idea/modules/API/whisper-batch-review-service.API.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Client/whisper-batch-review-service.Client.main.iml" filepath="$PROJECT_DIR$/.idea/modules/Client/whisper-batch-review-service.Client.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Impl/whisper-batch-review-service.Impl.main.iml" filepath="$PROJECT_DIR$/.idea/modules/Impl/whisper-batch-review-service.Impl.main.iml" />
     </modules>
   </component>
 </project>

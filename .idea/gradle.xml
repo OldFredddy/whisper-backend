@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/conversation-observability-service" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/conversation-observability-service" />
+            <option value="$PROJECT_DIR$/conversation-observability-service/API" />
+            <option value="$PROJECT_DIR$/conversation-observability-service/Boot" />
+            <option value="$PROJECT_DIR$/conversation-observability-service/Client" />
+            <option value="$PROJECT_DIR$/conversation-observability-service/Impl" />
+            <option value="$PROJECT_DIR$/conversation-observability-service/Transport-Common" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/whisper-batch-review-service" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/whisper-batch-review-service" />
+            <option value="$PROJECT_DIR$/whisper-batch-review-service/API" />
+            <option value="$PROJECT_DIR$/whisper-batch-review-service/Boot" />
+            <option value="$PROJECT_DIR$/whisper-batch-review-service/Client" />
+            <option value="$PROJECT_DIR$/whisper-batch-review-service/Impl" />
+            <option value="$PROJECT_DIR$/whisper-batch-review-service/Transport-Common" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/whisper-faster-backend" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/whisper-faster-backend" />
+            <option value="$PROJECT_DIR$/whisper-faster-backend/API" />
+            <option value="$PROJECT_DIR$/whisper-faster-backend/Boot" />
+            <option value="$PROJECT_DIR$/whisper-faster-backend/Client" />
+            <option value="$PROJECT_DIR$/whisper-faster-backend/Impl" />
+            <option value="$PROJECT_DIR$/whisper-faster-backend/Transport-Common" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

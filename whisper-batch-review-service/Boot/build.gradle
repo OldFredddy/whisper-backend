@@ -6,6 +6,7 @@ base {
 
 dependencies {
     api project(':Impl')
+    implementation 'org.springframework.boot:spring-boot-starter'
 }
 
 tasks.named('jar') {

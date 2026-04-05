@@ -21,7 +21,7 @@ public class ClientIdResolver {
     }
 
     public String resolve(HttpServletRequest request) {
-        String forwardedFor = request.getHeader(HttpHeaders.X_FORWARDED_FOR);
+        String forwardedFor = request.getHeader(HttpHeaders.FROM);
         if (StringUtils.hasText(forwardedFor)) {
             return normalizeIp(forwardedFor.split(",")[0].trim());
         }
@@ -29,7 +29,7 @@ public class ClientIdResolver {
     }
 
     public String resolve(WebSocketSession session) {
-        String forwardedFor = session.getHandshakeHeaders().getFirst(HttpHeaders.X_FORWARDED_FOR);
+        String forwardedFor = session.getHandshakeHeaders().getFirst(HttpHeaders.FROM);
         if (StringUtils.hasText(forwardedFor)) {
             return normalizeIp(forwardedFor.split(",")[0].trim());
         }

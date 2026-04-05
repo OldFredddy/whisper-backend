@@ -1,0 +1,15 @@
+base {
+    archivesName = 'whisper-faster-client'
+}
+
+dependencies {
+    api project(':API')
+    api project(':Transport-Common')
+
+    implementation 'org.springframework.boot:spring-boot-autoconfigure'
+    implementation 'org.springframework:spring-web'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whisper Batch Review Service</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Whisper + Ollama batch pipeline</p>
+            <h1>Пакетная обработка разговоров</h1>
+            <p class="hero-copy">
+                Каталог с WAV → faster-whisper → score интересности → обзор тем → перевод на русский.
+                Очередь последовательная по умолчанию, WebSocket даёт live-обновления, а UI показывает только компактный preview последних результатов.
+            </p>
+        </div>
+        <div class="hero-actions">
+            <a class="ghost-button" href="/swagger-ui.html" target="_blank" rel="noreferrer">Swagger</a>
+            <button id="refresh-button" class="ghost-button" type="button">Обновить</button>
+        </div>
+    </header>
+
+    <section class="status-strip status-strip-4">
+        <div class="status-chip">
+            <span class="status-label">IP / session id</span>
+            <strong id="client-id">...</strong>
+        </div>
+        <div class="status-chip">
+            <span class="status-label">WebSocket</span>
+            <strong id="ws-status">Подключение...</strong>
+        </div>
+        <div class="status-chip">
+            <span class="status-label">Jobs</span>
+            <strong id="job-count">0</strong>
+        </div>
+        <div class="status-chip">
+            <span class="status-label">Service snapshot</span>
+            <strong id="service-snapshot">running 0 / queued 0</strong>
+        </div>
+    </section>
+
+    <main class="layout">
+        <section class="panel form-panel">
+            <div class="panel-header">
+                <h2>Новая задача</h2>
+                <p>Промпты можно не трогать — тогда возьмутся из YAML.</p>
+            </div>
+
+            <form id="job-form" class="job-form">
+                <label class="field field-full">
+                    <span>Путь к каталогу с WAV</span>
+                    <input id="directory-path" name="directoryPath" type="text" placeholder="\\192.168.200.230\storage\темп\Gal-13\11960V_DVB-S2(M)_SE-IIc" required>
+                    <small class="field-hint">Можно вставлять обычный Windows / UNC path. Дополнительные слеши экранировать не нужно.</small>
+                </label>
+
+                <div class="field-grid">
+                    <label class="field">
+                        <span>Whisper size</span>
+                        <select id="whisper-model-size" name="whisperModelSize">
+                            <option value="SMALL">small</option>
+                            <option value="MEDIUM" selected>medium</option>
+                            <option value="LARGE">large</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>LLM preset</span>
+                        <select id="llm-model-preset" name="llmModelPreset">
+                            <option value="OLLAMA" selected>OLLAMA</option>
+                            <option value="QWEN3">QWEN3</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Whisper input mode</span>
+                        <select id="whisper-input-mode" name="whisperInputMode">
+                            <option value="PATH" selected>PATH</option>
+                            <option value="UPLOAD">UPLOAD</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="toggle-grid">
+                    <label class="toggle">
+                        <input id="recursive" type="checkbox">
+                        <span>Рекурсивно по вложенным каталогам</span>
+                    </label>
+                    <label class="toggle">
+                        <input id="overwrite-existing" type="checkbox" checked>
+                        <span>Перезаписывать существующие результаты</span>
+                    </label>
+                    <label class="toggle">
+                        <input id="stop-on-error" type="checkbox">
+                        <span>Останавливать задачу на первой ошибке</span>
+                    </label>
+                </div>
+
+                <details class="advanced-card">
+                    <summary>Промпты и дополнительные настройки</summary>
+                    <div class="advanced-grid">
+                        <label class="field field-full">
+                            <span>Prompt: интересность</span>
+                            <textarea id="interestingness-prompt" rows="5" placeholder="Оставь пустым, чтобы использовать YAML default"></textarea>
+                        </label>
+                        <label class="field field-full">
+                            <span>Prompt: обзор тем</span>
+                            <textarea id="summary-prompt" rows="5" placeholder="Оставь пустым, чтобы использовать YAML default"></textarea>
+                        </label>
+                        <label class="field field-full">
+                            <span>Prompt: перевод</span>
+                            <textarea id="translation-prompt" rows="5" placeholder="Оставь пустым, чтобы использовать YAML default"></textarea>
+                        </label>
+                    </div>
+                </details>
+
+                <div class="form-actions">
+                    <button id="submit-button" class="primary-button" type="submit">Старт</button>
+                    <span id="submit-hint" class="hint">Одна GPU → очередь последовательная по умолчанию. Ollama выбран по умолчанию.</span>
+                </div>
+            </form>
+
+            <div id="notice" class="notice hidden"></div>
+        </section>
+
+        <section class="panel content-panel">
+            <div class="panel-header">
+                <h2>Текущая задача</h2>
+                <p>WebSocket шлёт лёгкие события, а детали догружаются через REST — страница не распухает даже на больших пакетах.</p>
+            </div>
+            <div id="current-job" class="current-job empty-state">
+                Пока нет задач. Создай первую слева.
+            </div>
+        </section>
+    </main>
+
+    <section class="panel jobs-panel">
+        <div class="panel-header">
+            <h2>История задач по этому IP</h2>
+            <p>Кликни на карточку, чтобы открыть детали. Активную или ожидающую задачу можно отменить.</p>
+        </div>
+        <div id="jobs-list" class="jobs-list empty-state">История задач пока пустая.</div>
+    </section>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: conversation-observability-service
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+observability:
+  batch:
+    base-url: http://localhost:8080
+    snapshot-path: /api/internal/v1/snapshot
+    cancel-path-template: /api/internal/v1/jobs/{jobId}/cancel
+    connect-timeout: 3s
+    read-timeout: 30s
+  whisper:
+    base-url: http://localhost:8020
+    snapshot-path: /api/internal/v1/snapshot
+    cancel-path-template: /api/internal/v1/tasks/{taskId}/cancel
+    connect-timeout: 3s
+    read-timeout: 30s
+  dashboard:
+    ui-title: Conversation Observability Dashboard
+    poll-hint-ms: 3000
+    max-items-per-section: 200

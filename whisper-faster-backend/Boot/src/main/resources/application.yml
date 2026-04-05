@@ -1,0 +1,39 @@
+server:
+  port: 8020
+
+spring:
+  application:
+    name: whisper-faster-backend
+  servlet:
+    multipart:
+      max-file-size: 1024MB
+      max-request-size: 1024MB
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    org.oldfr.whisper.faster: INFO
+
+whisper:
+  executable-path: C:/projects/s2t_gui/target/whisper/whisper-faster.exe
+  output-root-dir: C:/whisper_workdir/output
+  workspace-root-dir: C:/whisper_workdir/work
+  device: cuda
+  compute-type: auto
+  output-format: txt
+  parallelism: 1
+  timeout-minutes: 240
+  request-id-header-name: X-Request-ID
+  task-history-limit: 5000
+  cancel-destroy-grace-seconds: 3

@@ -1,0 +1,113 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: whisper-batch-review-service
+  servlet:
+    multipart:
+      max-file-size: 4GB
+      max-request-size: 4GB
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+conversation-analysis:
+  processing:
+    max-parallel-jobs: 1
+    allowed-extensions:
+      - wav
+    output-directory-name: _conversation_analysis
+    include-manifest: true
+    include-zip-archive: true
+    recursive-by-default: false
+    overwrite-existing-by-default: true
+    stop-on-error-by-default: false
+    max-files-per-job: 10000
+    use-job-subdirectory: true
+    llm-max-input-characters: 48000
+    file-preview-limit: 5
+    artifact-preview-limit: 5
+    external-stage-heartbeat-seconds: 15
+
+  whisper:
+    base-url: http://localhost:8020
+    path-endpoint: /api/v1/whisper/transcribe/path
+    upload-endpoint: /api/v1/whisper/transcribe/upload
+    internal-tasks-endpoint: /api/internal/v1/tasks
+    input-mode: PATH
+    default-language: auto
+    default-task: transcribe
+    default-beam-size: 5
+    request-id-header-name: X-Request-ID
+    forwarded-for-header-name: X-Forwarded-For
+    path-field-name: path
+    parameters-field-name: parameters
+    model-field-name: model
+    beam-size-field-name: beamSize
+    language-field-name: language
+    task-field-name: task
+    temperature-field-name: temperature
+    initial-prompt-field-name: initialPrompt
+    additional-arguments-field-name: additionalArguments
+    upload-file-part-name: file
+    upload-request-part-name: request
+    default-request-fields: { }
+    response-text-json-pointers:
+      - /text
+      - /transcription
+      - /content
+      - /data/text
+      - /result/text
+      - /response
+    response-path-json-pointers:
+      - /outputFilePath
+      - /transcriptionFilePath
+      - /textPath
+      - /txtPath
+      - /path
+      - /data/path
+      - /result/path
+    path-mappings: [ ]
+    transcription-file-charset: UTF-8
+    connect-timeout: 5s
+    read-timeout: 6h
+    recovery-poll-delay: 2s
+    recovery-poll-attempts: 3
+
+  ollama:
+    base-url: http://localhost:11434
+    generate-endpoint: /api/generate
+    ollama-default-model: llama3.1:8b
+    qwen3-model: qwen3:8b
+    keep-alive: 15m
+    temperature: 0.2
+    num-ctx: 32768
+    use-structured-score-output: true
+    connect-timeout: 5s
+    read-timeout: 2h
+
+  prompts:
+    interestingness: |-
+      Оцени эту транскрибацию на наличие полезной, значимой или потенциально интересной по экономическим или военным вопросам.
+      Верни только JSON строго вида {"score": число от 0 до 100}.
+      Никаких пояснений, текста до или после JSON не добавляй.
+    summary: |-
+      Выпиши тезисно о чем беседовали и какие были темы разговора.
+      Ответ дай на русском языке, кратко и по пунктам.
+    translation: |-
+      Переведи этот разговор на русский язык.
+      Сохрани смысл, порядок реплик и, если это возможно, разделение по говорящим.
+
+  keyword-override:
+    enabled: true
+    json-file: interest-keywords.json

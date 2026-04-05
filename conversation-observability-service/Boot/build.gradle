@@ -1,0 +1,36 @@
+apply plugin: 'org.springframework.boot'
+
+base {
+    archivesName = 'conversation-observability-service'
+}
+
+dependencies {
+    implementation project(':Impl')
+    implementation 'org.springframework.boot:spring-boot-starter'
+}
+
+tasks.named('jar') {
+    enabled = false
+}
+
+bootJar {
+    archiveFileName = 'conversation-observability-service.jar'
+}
+
+def runtimeDir = layout.buildDirectory.dir('runtime')
+
+tasks.register('prepareRuntime', Copy) {
+    dependsOn bootJar
+    from(bootJar.archiveFile)
+    from('src/main/resources') {
+        include 'application.yml'
+    }
+    into runtimeDir
+}
+
+tasks.register('runtimeZip', Zip) {
+    dependsOn 'prepareRuntime'
+    archiveFileName = 'conversation-observability-service-runtime.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(runtimeDir)
+}

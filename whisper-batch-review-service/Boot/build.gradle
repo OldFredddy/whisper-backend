@@ -1,0 +1,36 @@
+apply plugin: 'org.springframework.boot'
+
+base {
+    archivesName = 'whisper-batch-review-service'
+}
+
+dependencies {
+    api project(':Impl')
+}
+
+tasks.named('jar') {
+    enabled = false
+}
+
+bootJar {
+    archiveFileName = 'whisper-batch-review-service.jar'
+}
+
+def runtimeDir = layout.buildDirectory.dir('runtime')
+
+tasks.register('prepareRuntime', Copy) {
+    dependsOn bootJar
+    from(bootJar.archiveFile)
+    from('src/main/resources') {
+        include 'application.yml'
+        include 'interest-keywords.json'
+    }
+    into runtimeDir
+}
+
+tasks.register('runtimeZip', Zip) {
+    dependsOn 'prepareRuntime'
+    archiveFileName = 'whisper-batch-review-service-runtime.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(runtimeDir)
+}

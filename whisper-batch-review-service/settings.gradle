@@ -1,0 +1,17 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+    plugins {
+        id 'org.springframework.boot' version '3.3.5'
+        id 'io.spring.dependency-management' version '1.1.6'
+    }
+}
+
+rootProject.name = 'whisper-batch-review-service'
+include 'API'
+include 'Client'
+include 'Impl'
+include 'Boot'
+include 'Transport-Common'

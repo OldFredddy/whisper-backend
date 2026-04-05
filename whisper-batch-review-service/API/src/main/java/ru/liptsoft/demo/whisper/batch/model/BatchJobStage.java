@@ -1,0 +1,16 @@
+package ru.liptsoft.demo.whisper.batch.model;
+
+public enum BatchJobStage {
+    QUEUED,
+    SCANNING_DIRECTORY,
+    TRANSCRIBING,
+    SCORING_INTEREST,
+    GENERATING_OVERVIEW,
+    TRANSLATING_TO_RUSSIAN,
+    WRITING_FILES,
+    PACKAGING_RESULTS,
+    CANCELLING,
+    COMPLETED,
+    FAILED,
+    CANCELLED
+}

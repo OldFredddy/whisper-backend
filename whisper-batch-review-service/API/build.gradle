@@ -1,0 +1,13 @@
+base {
+    archivesName = 'whisper-batch-review-service-api'
+}
+
+dependencies {
+    api project(':Transport-Common')
+
+    implementation 'jakarta.validation:jakarta.validation-api'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+}

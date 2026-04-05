@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversation Observability Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="shell">
+    <header class="hero">
+        <div>
+            <div class="eyebrow">observability service</div>
+            <h1>Conversation Observability Dashboard</h1>
+            <p>Единая панель по batch-сервису и faster-whisper backend. Видны сессии, IP, CPU, очереди, фактическая команда запуска whisper и можно остановить конкретную обработку.</p>
+        </div>
+        <div class="hero-meta">
+            <div class="meta-card">
+                <span>Последнее обновление</span>
+                <strong id="lastUpdated">—</strong>
+            </div>
+            <div class="meta-card">
+                <span>Автообновление</span>
+                <strong>3 сек</strong>
+            </div>
+        </div>
+    </header>
+
+    <section class="kpis" id="kpiGrid"></section>
+
+    <section class="status-grid">
+        <article class="panel">
+            <div class="panel-head">
+                <h2>Batch service</h2>
+                <span id="batchReachability" class="status-pill">—</span>
+            </div>
+            <div id="batchStatus" class="key-value-grid"></div>
+        </article>
+        <article class="panel">
+            <div class="panel-head">
+                <h2>Whisper backend</h2>
+                <span id="whisperReachability" class="status-pill">—</span>
+            </div>
+            <div id="whisperStatus" class="key-value-grid"></div>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Warnings</h2>
+        </div>
+        <div id="warnings" class="warnings"></div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Batch jobs</h2>
+            <span id="batchCountBadge" class="chip">0</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Client IP</th>
+                    <th>Status</th>
+                    <th>Stage</th>
+                    <th>Progress</th>
+                    <th>Files</th>
+                    <th>Message</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody id="batchTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Whisper tasks</h2>
+            <span id="whisperCountBadge" class="chip">0</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Client IP</th>
+                    <th>Status</th>
+                    <th>File</th>
+                    <th>Model / device</th>
+                    <th>Process</th>
+                    <th>Message / command</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody id="whisperTable"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
